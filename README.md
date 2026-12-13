@@ -6,6 +6,8 @@ We built a cascaded speed and torque control system for a three-phase 6/4 switch
 [![Paper PDF](https://github.com/andrew-abdelmalak/srm-speed-torque-control/actions/workflows/paper.yml/badge.svg)](https://github.com/andrew-abdelmalak/srm-speed-torque-control/actions/workflows/paper.yml)
 [![MIT License](https://img.shields.io/github/license/andrew-abdelmalak/srm-speed-torque-control)](LICENSE)
 
+Project site: https://andrew-abdelmalak.github.io/srm-speed-torque-control/
+
 Read the [IEEE conference paper (PDF)](docs/SRM_Speed_Torque_Control_Paper.pdf), inspect the [LaTeX source](paper/main.tex), or run the [Python validation mirror](validation/srm_validation.py).
 
 ## How the drive works
