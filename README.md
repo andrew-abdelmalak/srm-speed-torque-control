@@ -26,7 +26,11 @@ We structured the controller as a four-layer cascade sampled at $T_s = 10\ \mu\t
 4. **Hysteresis current loop and asymmetric half-bridge (AHB):** Switches $+300\ \text{V}$, $0\ \text{V}$, or $-300\ \text{V}$ within a $\pm 0.1\ \text{A}$ band to magnetize, freewheel, or demagnetize each phase before $dL/d\theta$ turns negative.
 
 <p align="center">
-  <img src="paper/fig_operating_envelope.png" width="900" alt="Four-panel operating envelope showing TC2 high-speed tracking at 200 rad/s, TC3 maximum-load saturation at 5 N m, TC4 0 to 100 rad/s speed ramp tracking, and TC5 0 to 5 N m load-ramp torque adaptation.">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig-operating-envelope-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/figures/fig-operating-envelope-light.svg">
+    <img src="docs/figures/fig-operating-envelope-light.svg" width="830" alt="Four-panel operating envelope showing TC2 high-speed tracking at 200 rad/s, TC3 maximum-load saturation at 5 N m, TC4 0 to 100 rad/s speed ramp tracking, and TC5 0 to 5 N m load-ramp torque adaptation.">
+  </picture>
 </p>
 
 ## Quick start
@@ -103,7 +107,11 @@ All constants are defined in [`src/SRM_params.m`](src/SRM_params.m) and mirrored
 | TC5 | $100\ \text{rad/s}$ with $0 \to 5\ \text{N}\cdot\text{m}$ load ramp | Mean steady-state speed $98.995\ \text{rad/s}$; post-startup peak current scales monotonically with load |
 
 <p align="center">
-  <img src="results/fig_tc1.png" width="580" alt="TC1 baseline waveforms showing speed settling to 100 rad/s, three-phase commutation currents, and electromagnetic torque balancing the 1.5 N m load step.">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig-tc1-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/figures/fig-tc1-light.svg">
+    <img src="docs/figures/fig-tc1-light.svg" width="760" alt="TC1 baseline waveforms showing speed settling to 100 rad/s, three-phase commutation currents, and electromagnetic torque balancing the 1.5 N m load step.">
+  </picture>
 </p>
 
 Comparing the Python forward-Euler mirror against the archived Simulink `ode4` metrics in [`docs/Validation_Report.pdf`](docs/Validation_Report.pdf) for TC1:
@@ -117,7 +125,11 @@ Comparing the Python forward-Euler mirror against the archived Simulink `ode4` m
 | Torque ripple RMS | $0.337\ \text{N}\cdot\text{m}$ | $0.060\ \text{N}\cdot\text{m}$ | Not reproduced |
 
 <p align="center">
-  <img src="paper/fig_validation_summary.png" width="840" alt="TC1 reproducibility summary comparing the Python speed step response and rise-time markers against archived Simulink validation metrics.">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig-validation-summary-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/figures/fig-validation-summary-light.svg">
+    <img src="docs/figures/fig-validation-summary-light.svg" width="830" alt="TC1 reproducibility summary comparing the Python speed step response and rise-time markers against archived Simulink validation metrics.">
+  </picture>
 </p>
 
 ## Validation scope and limitations
