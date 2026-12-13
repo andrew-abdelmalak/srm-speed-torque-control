@@ -11,6 +11,7 @@
 \usepackage{hyperref}
 
 \pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
 \hypersetup{hidelinks}
 \def\UrlBreaks{\do\/\do\_\do\-}
@@ -321,7 +322,7 @@ TC5 & 100 rad/s with 0 to 5 N\,m load ramp \\
 \subsection{Representative Baseline Case}
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{fig_tc1}
+\input{fig_tc1_pgf}
 \caption{Representative baseline response for TC1.
 The speed loop reaches the 100~rad/s command, the cubic TSF shapes the three phase currents through commutation, and the electromagnetic torque settles to the 1.5~N\,m load after startup saturation clears.
 }
@@ -337,7 +338,7 @@ The smooth phase handover is the practical manifestation of the cubic TSF argume
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{fig_operating_envelope}
+\input{fig_operating_envelope_pgf}
 \caption{Operating-envelope composite derived from TC2--TC5.
 (a) TC2 confirms high-speed tracking at 200~rad/s.
 (b) TC3 shows the saturation boundary under the maximum 5~N\,m step load.
@@ -373,7 +374,7 @@ That monotonic current growth is the expected signature of the nonlinear T2I blo
 \section{Independent Reproducibility Check}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{fig_validation_summary}
+\input{fig_validation_summary_pgf}
 \caption{Independent TC1 reproducibility check.
 The left panel shows the rerun Python speed trace with the archived Simulink and current Python rise-time markers.
 The right panel compares archived Simulink metrics from \texttt{docs/Validation\_Report.pdf} against the current Python rerun from \texttt{validation/srm\_validation.py}.
