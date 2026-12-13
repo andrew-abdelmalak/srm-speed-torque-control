@@ -1,4 +1,4 @@
-%% SRM Milestone 4 - Academic Plotting Script
+%% SRM Academic Plotting Script
 % This script extracts data from the Simulink 'out' object and generates
 % publication-quality figures with forced white backgrounds.
 

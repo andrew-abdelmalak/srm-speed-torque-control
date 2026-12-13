@@ -9,7 +9,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Fixed
-- Redacted student IDs from the archived report PDFs (`docs/Final_Report.pdf`, `docs/MS4_Submission.pdf`).
+- Redacted student IDs from the archived report PDFs (`docs/Final_Report.pdf`, `docs/Simulation_Modelling_Report.pdf`).
 - Added `../results/` to `\graphicspath` in `paper/main.tex` so the manuscript compiles cleanly both in the repository and on Overleaf.
 
 ---
@@ -63,7 +63,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `paper/main.tex`: Paper organisation paragraph at end of Introduction
 - `paper/main.tex`: Gap statement in Introduction before contribution list
 - `paper/main.tex`: `\section*{Acknowledgment}` thanking Dr. Walid Omran
-  and MCTR 908, GUC, Spring 2026
+  and Electric Drives, GUC, Spring 2026
 - `paper/main.tex`: `\includegraphics` for TC4 (Fig. 6) and TC5 (Fig. 7)
   with captions; paper now has **7 figures** total (2 TikZ + 5 photos)
 - `paper/fig_tc4.pdf`, `paper/fig_tc5.pdf`: copies from `results/`
@@ -84,7 +84,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   Python”
 - `paper/main.tex`: Index terms trimmed from 8 to 5 per IEEE standard
   (prior release already applied; confirmed here)
-- README docs/ section: explicit milestone mapping added
+- README docs/ section: explicit report mapping added
 - README `paper/` and `results/` trees updated to show all five TC figures
 
 ### Note on commit history
@@ -113,7 +113,7 @@ be read as such.
   12 sections covering theory, implementation, 5 TCs, validation, discussion, conclusion;
   TikZ inductance-profile figure, TikZ cascaded-control block diagram, TC1 results figure
 - `paper/references.bib` - 9 BibTeX entries (Miller 1993 → MathWorks 2024)
-- `docs/` - MS3 background report, MS4 submission, validation report, final report,
+- `docs/` - theoretical background report, simulation modelling report, validation report, final report,
   final presentation
 - `.gitignore` - excludes `slprj/`, `*.slxc`, `*.mat` cache, LaTeX build artefacts,
   Python bytecode, OS/editor files
@@ -124,7 +124,7 @@ be read as such.
 - Paper title updated from "Theoretical Foundations for Speed and Torque Control…"
   to "Speed and Torque Control of a Switched Reluctance Motor: MATLAB/Simulink
   Implementation, Cubic TSF Ripple Minimisation, and Independent Validation"
-- Paper §VIII–§XII: replaced MS3 placeholder section ("no .m scripts or Simulink
+- Paper §VIII–§XII: replaced early placeholder section ("no .m scripts or Simulink
   models available") with full implementation, results, and validation content
 
 ### Fixed
@@ -132,23 +132,23 @@ be read as such.
 
 ---
 
-## [0.3.0] - 2026-04-28 *(MS4 - Implementation)*
+## [0.3.0] - 2026-04-28 *(Implementation)*
 
 - Simulink model completed with all five test cases
 - TC4 speed PI re-tuned: Kp = 15, Ki = 10 for ramp tracking
 - Independent MATLAB validation script run; all metrics pass
 
-## [0.2.0] - 2026-04-10 *(MS3 - Theoretical Background)*
+## [0.2.0] - 2026-04-10 *(Theoretical Background)*
 
 - Full theoretical background report submitted
 - LaTeX paper skeleton created on Overleaf (8 sections, no simulation results)
 - `references.bib` populated with 8 entries
 
-## [0.1.0] - 2026-03-10 *(MS1/MS2 - Project Setup)*
+## [0.1.0] - 2026-03-10 *(Project Setup)*
 
 - Repository created
 - Initial project topic: Speed and Torque Control of an SRM
-- Group 13 team confirmed
+- Four-person project team confirmed
 
 [Unreleased]: https://github.com/andrew-abdelmalak/srm-speed-torque-control/compare/v1.2.0...HEAD
 [1.2.0]: https://github.com/andrew-abdelmalak/srm-speed-torque-control/compare/v1.1.0...v1.2.0

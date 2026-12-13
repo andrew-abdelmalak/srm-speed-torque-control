@@ -1,4 +1,4 @@
-"""Independent SRM Validation Script -- MCTR 908 Group 13.
+"""Independent SRM Validation Script.
 
 Forward-Euler re-implementation of the 6/4 SRM cascaded control drive with zero
 shared code with the MATLAB/Simulink model (src/SRM_Project.slx).
@@ -628,7 +628,7 @@ def _print_tc1_validation(metrics: dict[str, float]) -> None:
 
 def main(argv: Sequence[str] | None = None) -> None:
     """CLI entry point for running one or all SRM validation test cases."""
-    parser = argparse.ArgumentParser(description="SRM validation script -- Group 13")
+    parser = argparse.ArgumentParser(description="Independent SRM validation script")
     parser.add_argument(
         "--tc",
         type=int,
