@@ -142,14 +142,14 @@ Comparing the Python forward-Euler mirror against the archived Simulink `ode4` m
 
 ## Authors and acknowledgments
 
-**MCTR 908 Electric Drives, German University in Cairo, Spring 2026**
+**Electric Drives, German University in Cairo, Spring 2026**
 
 | Name | Contributions |
 |---|---|
 | Ahmed Mostafa | Simulink model, machine parameters, initial figures |
 | [Andrew Abdelmalak](https://github.com/andrew-abdelmalak) | Python validation mirror, test suite, IEEE paper, repository maintenance |
 | Adham Bassem | Converter design, test-case definitions |
-| Ahmed Mansour | TSF analysis, milestone reports, presentation |
+| Ahmed Mansour | TSF analysis, technical reports, presentation |
 
 We thank **Dr. Walid Atef Omran** (Associate Professor, Department of Mechatronics Engineering, German University in Cairo) for supervising this project.
 
