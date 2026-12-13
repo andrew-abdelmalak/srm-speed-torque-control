@@ -1,0 +1,96 @@
+\begin{tikzpicture}
+\definecolor{srmBlue}{RGB}{31,119,180}%
+\definecolor{srmRed}{RGB}{214,39,40}%
+\definecolor{srmGreen}{RGB}{35,139,69}%
+\definecolor{srmPurple}{RGB}{123,78,163}%
+\begin{groupplot}[
+  group style={
+    group size=2 by 2,
+    horizontal sep=1.35cm,
+    vertical sep=1.15cm,
+  },
+  width=0.44\textwidth,
+  height=0.255\textwidth,
+  xmin=0, xmax=0.5,
+  xtick={0,0.1,0.2,0.3,0.4,0.5},
+  xticklabels={0.0,0.1,0.2,0.3,0.4,0.5},
+  grid=major,
+  grid style={dotted,gray!50},
+  tick label style={font=\scriptsize},
+  label style={font=\scriptsize},
+  title style={font=\footnotesize,yshift=-0.5ex},
+  legend style={
+    font=\scriptsize,
+    fill=white,
+    fill opacity=0.9,
+    text opacity=1,
+    draw=gray!50,
+    inner sep=1.5pt,
+  },
+  axis line style={semithick},
+  table/col sep=comma,
+]
+\nextgroupplot[
+  title={TC2 High-speed tracking},
+  ylabel={Speed (rad/s)},
+  ymin=-5, ymax=242,
+  ytick={0,50,100,150,200},
+  legend pos=south east,
+]
+  \addplot[black, dashed, line width=0.85pt] table[x=t, y=w_ref]{data/tc2_speed.csv};
+  \addlegendentry{$\omega^*$}
+  \addplot[srmBlue, line width=0.95pt] table[x=t, y=omega]{data/tc2_speed.csv};
+  \addlegendentry{$\omega$}
+  \node[anchor=north west, font=\scriptsize\bfseries] at (rel axis cs:0.015,0.98) {(a)};
+  \node[anchor=west, align=left, font=\scriptsize] at (rel axis cs:0.30,0.48)
+    {200 rad/s held with\\positive steady torque};
+
+\nextgroupplot[
+  title={TC3 Maximum-load boundary},
+  ylabel={Speed (rad/s)},
+  ymin=-5, ymax=122,
+  ytick={0,20,40,60,80,100},
+  legend pos=south west,
+]
+  \addplot[black, dashed, line width=0.85pt] table[x=t, y=w_ref]{data/tc3_speed.csv};
+  \addlegendentry{$\omega^*$}
+  \addplot[srmRed, line width=0.95pt] table[x=t, y=omega]{data/tc3_speed.csv};
+  \addlegendentry{$\omega$}
+  \draw[gray, densely dotted, line width=0.7pt] (axis cs:0.1,-5) -- (axis cs:0.1,122);
+  \node[anchor=north west, font=\scriptsize\bfseries] at (rel axis cs:0.015,0.98) {(b)};
+  \node[anchor=west, align=left, font=\scriptsize] at (rel axis cs:0.42,0.34)
+    {5 N$\cdot$m step reaches the\\controller torque ceiling};
+
+\nextgroupplot[
+  title={TC4 Ramp tracking},
+  xlabel={Time (s)},
+  ylabel={Speed (rad/s)},
+  ymin=-5, ymax=122,
+  ytick={0,20,40,60,80,100},
+  legend pos=south east,
+]
+  \addplot[black, dashed, line width=0.85pt] table[x=t, y=w_ref]{data/tc4_speed.csv};
+  \addlegendentry{$\omega^*$}
+  \addplot[srmGreen, line width=0.95pt] table[x=t, y=omega]{data/tc4_speed.csv};
+  \addlegendentry{$\omega$}
+  \node[anchor=north west, font=\scriptsize\bfseries] at (rel axis cs:0.015,0.98) {(c)};
+  \node[anchor=west, align=left, font=\scriptsize] at (rel axis cs:0.30,0.50)
+    {Tuned PI keeps the ramp\\error visibly small};
+
+\nextgroupplot[
+  title={TC5 Load-ramp adaptation},
+  xlabel={Time (s)},
+  ylabel={Torque (N$\cdot$m)},
+  ymin=-0.25, ymax=7.2,
+  ytick={0,1,2,3,4,5,6},
+  legend style={at={(0.14,0.96)}, anchor=north west},
+]
+  \addplot[black, dashed, line width=0.85pt] table[x=t, y=TL]{data/tc5_torque.csv};
+  \addlegendentry{$T_L$}
+  \addplot[srmPurple, line width=0.6pt] table[x=t, y=Te]{data/tc5_torque.csv};
+  \addlegendentry{$T_e$}
+  \node[anchor=north west, font=\scriptsize\bfseries] at (rel axis cs:0.015,0.98) {(d)};
+  \node[anchor=west, align=left, font=\scriptsize] at (rel axis cs:0.34,0.16)
+    {Torque follows the rising load\\while speed stays near 100 rad/s};
+\end{groupplot}
+\end{tikzpicture}
