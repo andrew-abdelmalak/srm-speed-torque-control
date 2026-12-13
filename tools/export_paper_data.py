@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
 import sys
 from pathlib import Path
 
@@ -88,7 +89,7 @@ def _write_csv(path: Path, header: list[str], rows: list[list[str]]) -> None:
         writer = csv.writer(fh, lineterminator="\n")
         writer.writerow(header)
         writer.writerows(rows)
-    print(f"  Wrote {path.relative_to(REPO_ROOT)} ({len(rows)} rows)")
+    print(f"  Wrote {os.path.relpath(path.resolve(), REPO_ROOT)} ({len(rows)} rows)")
 
 
 def main(argv: list[str] | None = None) -> None:
