@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import base64
+import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
@@ -77,3 +79,35 @@ def test_no_em_dash_or_course_labels() -> None:
     assert "\u2014" not in html, "Em dash found in site/index.html"
     matches = COURSE_LABEL_RE.findall(html)
     assert not matches, f"Course/milestone labels found in site/index.html: {matches}"
+
+
+def test_ask_section_and_assets() -> None:
+    """Ask section, self-hosted ask.js, pinned vendor manifest, and search index are wired."""
+    html = INDEX_HTML.read_text(encoding="utf-8")
+    for needle in (
+        'href="#ask"',
+        'id="ask-form"',
+        'id="ask-input"',
+        'id="ask-status"',
+        'id="ask-results"',
+        'src="ask.js"',
+    ):
+        assert needle in html, f"Missing {needle} in site/index.html"
+
+    ask_js = (SITE_DIR / "ask.js").read_text(encoding="utf-8")
+    assert "\u2014" not in ask_js, "Em dash found in site/ask.js"
+    assert "http://" not in ask_js and "https://" not in ask_js, "External CDN URL in site/ask.js"
+    assert "./vendor/transformers/transformers.min.js" in ask_js
+    assert "pdfjs/web/viewer.html?file=../../docs/" in ask_js
+
+    vendor = json.loads((REPO_ROOT / "scripts" / "vendor.json").read_text(encoding="utf-8"))
+    assert vendor["files"], "scripts/vendor.json must list pinned files"
+    for entry in vendor["files"]:
+        assert re.fullmatch(r"[0-9a-f]{64}", entry["sha256"]), f"Bad sha256 for {entry['path']}"
+
+    index = json.loads((SITE_DIR / "search-index.json").read_text(encoding="utf-8"))
+    assert index["dim"] == 384
+    assert index["dtype"] == "q8"
+    assert len(index["passages"]) > 0
+    raw = base64.b64decode(index["vectors"])
+    assert len(raw) == len(index["passages"]) * index["dim"]

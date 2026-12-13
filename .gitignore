@@ -48,3 +48,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.code-workspace
+
+# ── Third-party browser files (fetched by scripts/fetch_vendor.py) ───────────
+site/vendor/

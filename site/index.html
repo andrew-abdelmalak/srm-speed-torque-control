@@ -219,6 +219,28 @@ section.band { padding-block: clamp(56px, 8vw, 104px) 0; scroll-margin-top: 12px
 .limits h3 { font-family: var(--sans); font-size: 1rem; letter-spacing: 0; margin-bottom: 6px; }
 .limits p { color: var(--ink-2); font-size: 0.9375rem; max-width: 46ch; }
 
+/* ask the paper */
+.ask-box { background: var(--plate); border: 1px solid var(--rule); border-radius: 4px; padding: 20px 22px; }
+.ask-form label { display: block; font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ink-2); margin-bottom: 8px; }
+.ask-row { display: flex; gap: 10px; align-items: stretch; }
+.ask-row input { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 8px 12px; border: 1px solid var(--key-edge); border-radius: 3px; background: var(--key); color: var(--ink); font: 400 1rem/1.3 var(--sans); }
+.ask-row input::placeholder { color: var(--ink-2); opacity: 0.8; }
+.ask-row input:focus { border-color: var(--ink); }
+.ask-row .btn { flex: none; min-height: 40px; padding-inline: 18px; }
+.ask-try { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.ask-try span { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-2); margin-right: 4px; }
+.ask-chip { appearance: none; border: 1px solid var(--rule); background: var(--bench); color: var(--ink); font: 400 0.875rem/1.3 var(--sans); padding: 6px 11px; border-radius: 3px; cursor: pointer; text-align: left; }
+.ask-chip:hover { border-color: var(--ink); background: var(--key); }
+.ask-status { margin-top: 14px; font-family: var(--mono); font-size: 0.8125rem; color: var(--ink-2); min-height: 1.3em; }
+.ask-status:empty { display: none; }
+.ask-results { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+.ask-results:empty { display: none; }
+.ask-results li { background: var(--bench); border: 1px solid var(--rule); border-radius: 3px; padding: 14px 16px; }
+.ask-where { font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+.ask-text { font-size: 0.9375rem; color: var(--ink); line-height: 1.55; }
+.ask-open { display: inline-block; margin-top: 10px; font-family: var(--mono); font-size: 0.8125rem; font-weight: 600; color: var(--ink); }
+.ask-quality { margin-top: 14px; font-size: 0.875rem; color: var(--ink-2); }
+
 /* team */
 .team { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 56px; align-items: start; }
 .people { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
@@ -271,6 +293,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   .speed { grid-column: 1 / -1; }
   .meas dd { font-size: 1rem; }
   .people li { grid-template-columns: minmax(0, 1fr); }
+  .ask-box { padding: 14px 14px; }
+  .ask-row { flex-direction: column; }
+  .ask-row .btn { justify-content: center; }
   .mtable thead { display: none; }
   .mtable tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "m m v" "s p d" "b b b"; gap: 6px 10px; padding: 14px 0; border-bottom: 1px solid var(--grat); }
   .mtable tbody tr:last-child { border-bottom: 0; }
@@ -293,6 +318,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <a href="#how">How it works</a>
       <a href="#cases">Cases</a>
       <a href="#limits">Limits</a>
+      <a href="#ask">Ask</a>
       <a href="#credits">Credits</a>
     </nav>
     <div class="out">
@@ -427,6 +453,33 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <div><h3>Fixed firing angles</h3><p>Turn-on at 0° and turn-off at 38° stay fixed instead of advancing with speed.</p></div>
       <div><h3>Archived Simulink run</h3><p>The saved model is in a 0.2 s test configuration and no raw Simulink time series were archived. Every trace on this page comes from Python.</p></div>
       <div><h3>Ripple not reproduced</h3><p>The torque ripple of the two solvers differs by more than a factor of five. We report it and do not claim it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ask" aria-labelledby="ask-title">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="ask-title">Ask the paper</h2>
+      <p>Search the 6-page IEEE paper locally in your browser. It returns the three passages closest in meaning to your question, with links to their PDF pages, and never writes an answer of its own.</p>
+    </div>
+    <div class="ask-box">
+      <form class="ask-form" id="ask-form" role="search">
+        <label for="ask-input">Your question</label>
+        <div class="ask-row">
+          <input id="ask-input" type="search" placeholder="Why was the cubic TSF chosen?" autocomplete="off" enterkeyhint="search" maxlength="200" required>
+          <button type="submit" class="btn primary">Search</button>
+        </div>
+      </form>
+      <div class="ask-try">
+        <span>Try</span>
+        <button type="button" class="ask-chip" data-ask>Why was the cubic TSF chosen?</button>
+        <button type="button" class="ask-chip" data-ask>What happens when a 5 N·m load step hits the motor?</button>
+        <button type="button" class="ask-chip" data-ask>Why is the Python startup slower than Simulink?</button>
+      </div>
+      <p class="ask-status" id="ask-status" role="status" aria-live="polite"></p>
+      <ol class="ask-results" id="ask-results"></ol>
+      <p class="ask-quality">On 18 test questions, a passage holding the answer is in the top three for 17.</p>
     </div>
   </div>
 </section>
@@ -757,5 +810,6 @@ uv run python validation/srm_validation.py --all</pre>
   }, { threshold: 0.25 }).observe($('scope'));
 })();
 </script>
+<script type="module" src="ask.js"></script>
 </body>
 </html>
