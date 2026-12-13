@@ -6,6 +6,14 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- Redacted student IDs from the archived report PDFs (`docs/Final_Report.pdf`, `docs/MS4_Submission.pdf`).
+- Added `../results/` to `\graphicspath` in `paper/main.tex` so the manuscript compiles cleanly both in the repository and on Overleaf.
+
+---
+
 ## [1.2.0] - 2026-11-14
 
 ### Added
@@ -141,3 +149,8 @@ be read as such.
 - Repository created
 - Initial project topic: Speed and Torque Control of an SRM
 - Group 13 team confirmed
+
+[Unreleased]: https://github.com/andrew-abdelmalak/srm-speed-torque-control/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/andrew-abdelmalak/srm-speed-torque-control/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/andrew-abdelmalak/srm-speed-torque-control/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/andrew-abdelmalak/srm-speed-torque-control/releases/tag/v1.0.0
