@@ -305,6 +305,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   .mtable td.n { font-size: 0.875rem; white-space: normal; }
   .mtable td.n::before { content: attr(data-l); display: block; color: var(--scr-dim); font-size: 0.6875rem; }
 }
+
+/* Native controls: no browser-default search decoration (site rule 2026-12-14) */
+input[type="search"]{-webkit-appearance:none;appearance:none}
+input[type="search"]::-webkit-search-cancel-button,input[type="search"]::-webkit-search-decoration,input[type="search"]::-webkit-search-results-button,input[type="search"]::-webkit-search-results-decoration{-webkit-appearance:none;appearance:none;display:none}
 </style>
 </head>
 <body>
