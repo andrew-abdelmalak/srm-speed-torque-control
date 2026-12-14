@@ -1,6 +1,6 @@
 [project]
 name = "srm-speed-torque-control"
-version = "1.2.0"
+version = "1.2.1"
 description = "Independent Python validation and MATLAB/Simulink model for a cascaded 6/4 switched reluctance motor drive."
 readme = "README.md"
 license = { file = "LICENSE" }

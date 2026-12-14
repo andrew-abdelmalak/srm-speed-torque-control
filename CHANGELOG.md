@@ -8,9 +8,23 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+---
+
+## [1.2.1] - 2026-12-14
+
+### Added
+- A project site on GitHub Pages with a client-side "Ask the paper" search over the paper, built from its LaTeX source (`site/`, `scripts/build_search_index.py`).
+- Light and dark SVG charts in the README results.
+
+### Changed
+- The paper's result plots are pgfplots figures.
+- Course and milestone labels are replaced by descriptive names.
+- Development dependency: ruff 0.17.5.
+
 ### Fixed
 - Redacted student IDs from the archived report PDFs (`docs/Final_Report.pdf`, `docs/Simulation_Modelling_Report.pdf`).
 - Added `../results/` to `\graphicspath` in `paper/main.tex` so the manuscript compiles cleanly both in the repository and on Overleaf.
+- `tools/export_paper_data.py` logs output paths outside the repository without crashing.
 
 ---
 
@@ -150,7 +164,8 @@ be read as such.
 - Initial project topic: Speed and Torque Control of an SRM
 - Four-person project team confirmed
 
-[Unreleased]: https://github.com/andrew-abdelmalak/srm-speed-torque-control/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/andrew-abdelmalak/srm-speed-torque-control/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/andrew-abdelmalak/srm-speed-torque-control/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/andrew-abdelmalak/srm-speed-torque-control/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/andrew-abdelmalak/srm-speed-torque-control/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/andrew-abdelmalak/srm-speed-torque-control/releases/tag/v1.0.0
