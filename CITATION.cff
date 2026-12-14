@@ -11,7 +11,7 @@ authors:
     given-names: "Adham"
   - family-names: "Mansour"
     given-names: "Ahmed"
-version: "1.2.0"
+version: "1.2.1"
 date-released: "2026-11-14"
 license: "MIT"
 repository-code: "https://github.com/andrew-abdelmalak/srm-speed-torque-control"
