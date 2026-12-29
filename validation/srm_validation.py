@@ -289,7 +289,7 @@ def run(tc: int = 1) -> dict[str, np.ndarray]:
 
 # ─── Metrics ─────────────────────────────────────────────────────────────────
 def compute_metrics(data: dict[str, np.ndarray], w_ref: float) -> dict[str, float]:
-    """Compute steady-state and transient metrics from simulation output."""
+    """Compute final-fifth and transient metrics. The final window may still drift."""
     t, omega, te = data["t"], data["omega"], data["Te"]
     currents = data["currents"]
 
@@ -686,9 +686,9 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     print(f"\n  {'Metric':<30} {'Value':>12}")
     print(f"  {'-' * 44}")
-    print(f"  {'SS speed (rad/s)':<30} {metrics['ss_speed']:>12.4f}")
+    print(f"  {'Mean speed, last 20% (rad/s)':<30} {metrics['ss_speed']:>12.4f}")
     print(f"  {'Rise time 10-90% (ms)':<30} {metrics['rise_ms']:>12.1f}")
-    print(f"  {'Mean EM torque SS (N·m)':<30} {metrics['ss_torque']:>12.4f}")
+    print(f"  {'Mean EM torque, last 20% (N·m)':<30} {metrics['ss_torque']:>12.4f}")
     print(f"  {'Torque ripple RMS (N·m)':<30} {metrics['ripple_rms']:>12.4f}")
     print(f"  {'Peak phase current (A)':<30} {metrics['peak_i']:>12.3f}")
 

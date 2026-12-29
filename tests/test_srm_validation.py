@@ -147,11 +147,13 @@ def test_operating_envelope_tc2_to_tc5() -> None:
     ss_mask = tc2["t"] > 0.8 * tc2["t"][-1]
     assert tc2["Te"][ss_mask].min() > 1.0
 
-    # TC3: 5.0 N.m load hits torque clamp T_MAX stably near 79.6 rad/s
+    # TC3: speed continues falling under a load equal to the command limit.
     tc3 = srm.run(3)
     m3 = srm.compute_metrics(tc3, srm.TEST_CASES[3]["w_ref"])
     assert m3["ss_torque"] == pytest.approx(5.0, abs=0.05)
     assert m3["ss_speed"] == pytest.approx(79.6, abs=0.5)
+    tail = tc3["omega"][tc3["t"] > 0.8 * tc3["t"][-1]]
+    assert np.all(np.diff([window.mean() for window in np.array_split(tail, 5)]) < 0)
 
     # TC4: 0->100 rad/s ramp in 0.1 s with Kp=15
     tc4 = srm.run(4)

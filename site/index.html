@@ -783,7 +783,7 @@ uv run python validation/srm_validation.py --all</pre>
   var DETAIL = {
     1: { tag: 'settles', res: ['Settles at 99.998 rad/s with a 32.4 ms rise time.', 'Mean torque 1.600 N·m against the 1.5 N·m load; peak phase current 7.269 A.'] },
     2: { tag: 'settles', res: ['Settles at 199.999 rad/s.', 'At twice the speed, steady-state torque stays positive, between 1.37 and 2.11 N·m.'] },
-    3: { tag: 'does not settle', warn: true, res: ['From 0.15 s on, the speed loop asks for the full 5 N·m clamp. The load alone equals the clamp and friction adds to it, so the drive cannot hold a speed.', 'Speed falls steadily: 88.2 rad/s at 0.2 s, 77.9 rad/s at the end of the run. The README and paper still say it settles near 79.6 rad/s; that figure is the average of the last fifth of the run.'] },
+    3: { tag: 'does not settle', warn: true, res: ['From 0.15 s on, the speed loop asks for the full 5 N·m clamp. The load alone equals the clamp and friction adds to it, so the drive cannot hold a speed.', 'Speed falls steadily: 88.2 rad/s at 0.2 s, 77.9 rad/s at the end of the run. Over the last fifth of the run, speed averages 79.615 rad/s and electromagnetic torque averages 5.014 N·m.'] },
     4: { tag: 'tracks', res: ['With the proportional gain raised to 15, speed follows the ramp with 0.214 rad/s RMS error and 1.252 rad/s worst error.'] },
     5: { tag: 'holds speed', res: ['Torque follows the rising load while mean speed over the last fifth of the run stays at 98.995 rad/s.'] }
   };
