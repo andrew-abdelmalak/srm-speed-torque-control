@@ -102,7 +102,7 @@ All constants are defined in [`src/SRM_params.m`](src/SRM_params.m) and mirrored
 |---|---|---|
 | TC1 | $100\ \text{rad/s}$ step, $1.5\ \text{N}\cdot\text{m}$ load at $0.1\ \text{s}$ | Settles at $99.998\ \text{rad/s}$, $32.4\ \text{ms}$ rise time, $1.600\ \text{N}\cdot\text{m}$ mean torque, $7.269\ \text{A}$ peak current |
 | TC2 | $200\ \text{rad/s}$ step, $1.5\ \text{N}\cdot\text{m}$ load at $0.1\ \text{s}$ | Settles at $199.999\ \text{rad/s}$; steady-state torque stays positive ($1.37$ to $2.11\ \text{N}\cdot\text{m}$) |
-| TC3 | $100\ \text{rad/s}$ step, $5.0\ \text{N}\cdot\text{m}$ load at $0.1\ \text{s}$ | Reaches $5.014\ \text{N}\cdot\text{m}$ torque clamp ceiling and settles stably at $79.615\ \text{rad/s}$ |
+| TC3 | $100\ \text{rad/s}$ step, $5.0\ \text{N}\cdot\text{m}$ load at $0.1\ \text{s}$ | The torque command saturates at 5.0 N·m. Over the final fifth of the run, electromagnetic torque averages 5.014 N·m and speed averages 79.615 rad/s. Speed is still falling and ends at 77.92 rad/s. |
 | TC4 | $0 \to 100\ \text{rad/s}$ ramp in $0.1\ \text{s}$ ($K_p = 15$) | Ramp RMSE $0.214\ \text{rad/s}$, maximum absolute ramp error $1.252\ \text{rad/s}$ |
 | TC5 | $100\ \text{rad/s}$ with $0 \to 5\ \text{N}\cdot\text{m}$ load ramp | Mean steady-state speed $98.995\ \text{rad/s}$; post-startup peak current scales monotonically with load |
 
